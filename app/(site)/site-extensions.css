@@ -1817,9 +1817,9 @@
  * 學制招生頁的考古題 — `.exam-papers`（/admissions/[program]#exams）
  *
  * 一個年度一列：左邊 h4 是年度標題（documents.description）、右邊是該年度的
- * 科目連結並排（ExamPapers.tsx）。舊站 link5 是一張表，這裡照那個形狀；不用
- * `.document-grid` 卡片是因為在職專班 43 個檔會是 22 列的牆（見 ExamPapers.tsx
- * 檔頭）。
+ * 科目連結並排（ExamPapers.tsx）。舊站 link5 是一張表，這裡照那個形狀；不走
+ * `.document-list` 是因為那是一個檔一列，在職專班 43 個檔就是 43 條列（理由見
+ * ExamPapers.tsx 檔頭）。
  *
  * 顏色全部沿用 `.document-grid`（site.css）：白底卡、金色徽章（`.document-grid
  * >a>span` 的 12px serif）、綠字；hover 同 `.resource-row a`（白字綠底）；
