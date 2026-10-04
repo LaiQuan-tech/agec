@@ -1691,23 +1691,17 @@
 /* ---------------------------------------------------------------------------
  * 修業規定頁內文底下的檔案 — `.post-documents`
  *
- * /courses/[program] 用的是 `.post-*` 的 760px 閱讀寬度，不是區塊頁的 1200px
- * 容器。`.document-grid` 在 site.css 是四欄，塞進 760px 一張卡只剩 170px、
- * 21px 的標題會逐字斷行，所以這裡改兩欄；600px 以下跟 site.css 一樣收成一欄
- * （site.css 那條是 `.document-grid` 單一 class，比這裡的選擇器弱，所以要
- * 自己再寫一次，不然手機上會停在兩欄）。
+ * /courses/[program] 與 /admissions/[program]#files 用的是 `.post-*` 的 760px
+ * 閱讀寬度，不是區塊頁的 1200px 容器，所以這個 wrapper 自己壓一次寬度。
+ *
+ * 2026-10-05 之前這裡還有兩條把 `.document-grid` 從四欄改成兩欄（手機一欄）的
+ * 覆寫 —— 檔案清單改成 `.document-list` 之後那兩條比對不到任何元素，連同
+ * 「一張卡只剩 170px、21px 標題會逐字斷行」那段說明一起刪掉了。`.document-list`
+ * 是單欄的列，寬度由這個 wrapper 決定，不需要欄數覆寫。
  * ------------------------------------------------------------------------ */
 .post-page .post-documents {
   max-width: 760px;
   margin-top: clamp(40px, 5vw, 64px);
-}
-.post-page .post-documents .document-grid {
-  grid-template-columns: repeat(2, 1fr);
-}
-@media (max-width: 600px) {
-  .post-page .post-documents .document-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -1894,6 +1888,90 @@
   .exam-papers h4 {
     padding-top: 0;
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * 系上表單 `.document-list` 與外部連結 `.resource-row` —— 2026-10-05 改條列式
+ *
+ * 客戶看了 §2 修業規定底下的系上表單（原 `.document-grid`，39 份檔案排成
+ * 4 欄卡片、每張卡最低 280px）要求改成條列；外部連結列（原 `.resource-row`
+ * 格線）一併改掉。做法跟 `.exam-papers` 同一套：細線分隔、透明底、顏色全部
+ * 沿用既有 token，沒有新增任何顏色。
+ * ------------------------------------------------------------------------ */
+.document-list {
+  border-top: 1px solid var(--line);
+  list-style: none;
+  margin: 0 -14px;
+  padding: 0;
+}
+.document-list > li {
+  border-bottom: 1px solid var(--line);
+}
+.document-list > li > a,
+.document-list > li > span {
+  align-items: baseline;
+  column-gap: 16px;
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  padding: 15px 14px;
+  row-gap: 3px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.document-list .document-badge {
+  color: var(--gold);
+  font: 500 12px var(--serif);
+}
+.document-list .document-label {
+  color: var(--green-deep);
+  font: 600 16px / 1.5 var(--serif);
+}
+.document-list p {
+  color: var(--muted);
+  font-size: 12px;
+  grid-column: 2 / -1;
+  line-height: 1.7;
+  margin: 0;
+}
+.document-list i {
+  color: var(--green);
+  font: 700 10px var(--sans);
+  font-style: normal;
+  white-space: nowrap;
+}
+.document-list > li > a:hover {
+  background: var(--green);
+}
+.document-list > li > a:hover .document-badge,
+.document-list > li > a:hover .document-label,
+.document-list > li > a:hover p,
+.document-list > li > a:hover i {
+  color: #fff;
+}
+@media (max-width: 600px) {
+  .document-list > li > a,
+  .document-list > li > span {
+    grid-template-columns: 46px 1fr;
+  }
+  .document-list i {
+    grid-column: 2;
+  }
+}
+
+/* `.resource-row` 的 grid-template-columns／border-left／display:grid 定義在
+   site.css；這裡（loaded after site.css，見本檔檔頭）只覆寫框線與留白，
+   display 改回 block 讓格線失效。其餘——flex、justify-content、
+   align-items、font、hover——繼續吃 site.css 的 `.resource-row a`，不在
+   這裡重複宣告。 */
+.resource-row {
+  border-left: 0;
+  border-top: 1px solid var(--line);
+  display: block;
+  margin: 0 -14px;
+}
+.resource-row a {
+  border-right: 0;
+  min-height: 0;
+  padding: 15px 14px;
 }
 
 /* ---------------------------------------------------------------------------

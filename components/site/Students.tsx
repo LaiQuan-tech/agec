@@ -144,10 +144,12 @@ export function Students({
               heading={t.section4.heading}
               description={t.section4.description}
             />
-            {/* `.resource-row a` carries every border, min-height and hover
-                state, so a row with no url still renders an <a> — MaybeLink
-                removes only the href. `label` arrives from lib/data.ts already
-                in the page's language. */}
+            {/* `.resource-row a` carries the row's bottom border, flex layout
+                and hover state (site.css); site-extensions.css (2026-10-05)
+                turns it into a bordered list and zeroes the min-height — a
+                row with no url still renders an <a>, MaybeLink removes only
+                the href. `label` arrives from lib/data.ts already in the
+                page's language. */}
             <div className="resource-row">
               {studentLinks.map((link) => (
                 <MaybeLink

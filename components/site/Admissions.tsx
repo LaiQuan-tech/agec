@@ -48,9 +48,11 @@ import { padNo } from "./nav";
  *                            assume exactly 4 cards in a 4→2→1 column ladder.
  *   .program-grid article>span — direct child selector for the card number.
  *   .schedule-line article — same story with #ffffff3d borders on green.
- *   .resource-row a        — the border/min-height/flex live on the <a>. A row
- *                            rendered as <div> would lose all of it, so every
- *                            entry stays an anchor even with no destination —
+ *   .resource-row a        — border-bottom/flex/hover live on the <a> in
+ *                            site.css; site-extensions.css (2026-10-05) turns
+ *                            the row into a bordered list and zeroes the
+ *                            min-height. Still never a <div> — every entry
+ *                            stays an anchor even with no destination, so
  *                            MaybeLink drops the href, not the tag.
  */
 
@@ -264,8 +266,10 @@ export function Admissions({
               description={t.section4.documents.description}
             />
 
-            {/* 共通的連結（聯絡系辦…）。Anchors, never <div>s — `.resource-row a`
-                owns the cell border, the 120px min-height and the flex alignment. */}
+            {/* 共通的連結（聯絡系辦…）。2026-10-05 起 `.resource-row` 改成細線
+                分隔的條列（site-extensions.css），不再是 120px 最小高度的
+                格線；Anchors, never <div>s —— flex 對齊與 hover 仍然掛在
+                <a> 本身，MaybeLink 只拿掉 href，不拿掉標籤。 */}
             <div className="resource-row">
               {resources.map((resource) => (
                 <MaybeLink href={resource.url} key={resource.key} arrow={<span> ↗︎</span>}>

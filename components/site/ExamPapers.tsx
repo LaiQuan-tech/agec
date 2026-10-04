@@ -34,7 +34,8 @@ import { badgeFor } from "./document-badge";
  *
  * `.exam-papers > .exam-year`（h4 ＋ ul）—— 樣式在 site-extensions.css：≥860px
  * 年度與科目同一列（grid 200px 1fr），窄螢幕堆疊；科目是白底小卡、hover 同
- * `.resource-row a`，徽章沿用 `.document-grid>a>span` 的金色小字。
+ * `.resource-row a`，徽章的金色小字跟 `.document-list .document-badge`
+ * （site-extensions.css）同一個 `--gold` token。
  */
 export function ExamPapers({
   lang,

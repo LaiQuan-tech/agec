@@ -237,9 +237,10 @@ export function Alumni({
               heading={t.section5.heading}
               description={t.section5.description}
             />
-            {/* `.resource-row a` 自己扛儲存格的框線與 120px 最小高度，所以
-                每一格都必須是 <a>。這四條都有網址，MaybeLink 會補上
-                target="_blank" 與 rel —— 它們全部是站外。 */}
+            {/* `.resource-row a` 自己扛每一條的底線、flex 對齊與 hover，
+                2026-10-05 起（site-extensions.css）改成條列、不再有 120px
+                最小高度，但每一條仍然必須是 <a>。這四條都有網址，MaybeLink
+                會補上 target="_blank" 與 rel —— 它們全部是站外。 */}
             <div className="resource-row">
               {t.section5.links.map((link) => (
                 <MaybeLink

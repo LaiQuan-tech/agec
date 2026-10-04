@@ -12,9 +12,12 @@ import Link from "next/link";
  * /news, and the same pattern sits on /courses, /admissions, /students and
  * /alumni — 34 elements across the site at the last count.
  *
- * With no `href`, an `<a>` is still an `<a>`: every layout rule in site.css
- * that hangs off `.resource-row a`, `.course-table>a`, `.document-grid a` and
- * `.story-grid a` — borders, min-heights, grid columns — keeps applying. What
+ * With no `href`, an `<a>` is still an `<a>`: every layout rule that hangs off
+ * `.resource-row a`, `.course-table>a`, `.document-grid a` and `.story-grid a`
+ * — borders, min-heights, and (for `.document-grid` / `.story-grid`) grid
+ * columns — keeps applying only while the tag stays `<a>`. (`.resource-row`
+ * itself became a bordered list rather than a grid on 2026-10-05 — see
+ * site-extensions.css — but still depends on the tag the same way.) What
  * goes away is the part that was lying. Per the HTML spec an anchor without
  * `href` is a "placeholder link": not focusable, not announced as a link.
  *

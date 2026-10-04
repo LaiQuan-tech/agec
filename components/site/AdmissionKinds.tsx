@@ -32,7 +32,7 @@ import { slugForProgram } from "@/lib/program-slugs";
  *
  * ## 標記
  *
- * 不是 `.resource-row`（那是一格一個 <a> 的網格，放不下一張卡四條連結），
+ * 不是 `.resource-row`（那是一條一個 <a> 的清單，放不下一張卡四條連結），
  * 是自己的 `.admission-kinds` —— 樣式在 site-extensions.css，仿 `.resource-row a`
  * 的邊框、留白與 hover。年度是 `<span class="admission-kind-year">`，跟在
  * 箭頭後面（連結整條可點，年度只是註記）。

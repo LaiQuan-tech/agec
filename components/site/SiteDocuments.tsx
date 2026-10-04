@@ -16,15 +16,23 @@ import { badgeFor } from "./document-badge";
  * 實習同意…）在站上沒有任何位置，系辦也無從自己維護。把它們混進同一排會讓
  * 讀者分不出哪些是系上的、哪些要跳到學校的系統。
  *
- * ## 為什麼用 `.document-grid` 而不是 `.resource-row`
+ * ## 為什麼是條列而不是卡片
  *
- * 那是 §2 修業規定在用的下載卡版型：左上角一個副檔名徽章、標題、說明，
- * 左下角一句「下載 ↗︎」。它本來就是為「這裡有一個檔案可以拿走」設計的，
- * 而 `.resource-row` 是一行字加箭頭的連結格。樣式已經存在，這一區不需要
- * 任何新的 CSS。
+ * 2026-10-05 客戶要求把這一區從卡片改成條列式：39 份系上表單排成 4 欄卡片、
+ * 每張卡最低 280px，桌機這一區要 3,486px、手機要捲 11,554px。現在跟
+ * `.resource-row` 一樣是細線分隔的列：左邊一個副檔名徽章、檔名、說明，
+ * 右邊一句「下載 ↗︎」。樣式沿用 `.exam-papers` 那一套（site-extensions.css
+ * 的 `.document-list`），顏色全部沿用既有 token，沒有新增任何顏色。
  *
- * 卡片數量沒有上限：site.css 是 `repeat(4,1fr)` → `repeat(2,1fr)` → `1fr`，
- * 第五張以後會自動換行。
+ * 列數沒有上限 —— `.document-list` 是一路往下長的 `<ul>`，不像卡片網格有
+ * 「第五張換行」的問題，不需要另外處理。
+ *
+ * ## 為什麼檔名不再是 `<h3>`
+ *
+ * 群組標題已經是 `<h4 className="document-group">`，h3 包在 h4 底下本來就是
+ * 顛倒的大綱結構；改成 `<ul>` 之後讀屏會先唸「清單，共 N 項」，39 個 h3
+ * 對讀屏只是噪音而不是額外資訊，所以檔名改成 `<span className=
+ * "document-label">`。
  *
  * ## 空的時候不印任何東西
  *
@@ -103,24 +111,26 @@ export function SiteDocuments({
           {group.heading ? (
             <h4 className="document-group">{group.heading}</h4>
           ) : null}
-          <div className="document-grid">
+          <ul className="document-list">
             {group.items.map((form) => (
-              <MaybeLink
-                href={form.file_url}
-                key={form.id}
-                // `.document-grid i` 是左下角那句金色的行動呼籲，絕對定位。
-                // 交給 MaybeLink 的 `arrow`，所以只有真的有檔案時才會出現 ——
-                // 一張還沒上傳檔案的卡片不會承諾一個點不到的下載。
-                arrow={<i>{t.download} ↗︎</i>}
-              >
-                {/* `.document-grid>a>span` 是金色的副檔名徽章，必須是直接子元素。
-                    徽章文字由 document-badge.ts 從檔名推導（與 ExamPapers 共用）。 */}
-                <span>{badgeFor(form, t.fileBadge)}</span>
-                <h3>{form.label}</h3>
-                {form.description ? <p>{form.description}</p> : null}
-              </MaybeLink>
+              <li key={form.id}>
+                <MaybeLink
+                  href={form.file_url}
+                  // `.document-list i` 是最右欄那句金色的行動呼籲。交給
+                  // MaybeLink 的 `arrow`，所以只有真的有檔案時才會出現 ——
+                  // 一條還沒上傳檔案的列不會承諾一個點不到的下載。
+                  arrow={<i>{t.download} ↗︎</i>}
+                >
+                  {/* `.document-list` 底下 a/span 的直接子元素：金色徽章與
+                      檔名。徽章文字由 document-badge.ts 從檔名推導（與
+                      ExamPapers 共用）。檔名刻意不用 h3 —— 原因見檔頭。 */}
+                  <span className="document-badge">{badgeFor(form, t.fileBadge)}</span>
+                  <span className="document-label">{form.label}</span>
+                  {form.description ? <p>{form.description}</p> : null}
+                </MaybeLink>
+              </li>
             ))}
-          </div>
+          </ul>
         </Fragment>
       ))}
     </>
